@@ -1,0 +1,39 @@
+/* Optimización para Safari e iPhone 16 Pro Max */
+:root {
+    --safe-top: env(safe-area-inset-top);
+    --safe-bottom: env(safe-area-inset-bottom);
+}
+
+body {
+    padding-bottom: var(--safe-bottom);
+    -webkit-tap-highlight-color: transparent;
+    overscroll-behavior-y: contain;
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+/* Efecto de presión tipo iOS */
+button:active {
+    transform: scale(0.96);
+    opacity: 0.8;
+}
+
+.header-glass {
+    background: rgba(15, 23, 42, 0.8);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+.tab-active { 
+    border-bottom: 3px solid #eab308; 
+    color: #eab308; 
+}
+
+/* Ajuste fino para la pantalla grande del Pro Max */
+@media (min-width: 430px) {
+    .max-w-iphone {
+        max-width: 440px;
+        margin: 0 auto;
+    }
+}
